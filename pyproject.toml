@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jyutjyu-cli"
+version = "0.1.0"
+description = "粵語辭叢命令行工具 - CLI for Jyutjyu.com"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "jyutjyucom", email = "jyutjyu@proton.me"}
+]
+keywords = ["cantonese", "dictionary", "jyutping", "cli", "粵語", "詞典"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Education",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "click>=8.0",
+    "requests>=2.28",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+opencc = [
+    "opencc>=1.1",
+]
+
+[project.scripts]
+jyutjyu = "jyutjyu_cli.cli:cli"
+
+[project.urls]
+Homepage = "https://jyutjyu.com"
+Repository = "https://github.com/jyutjyucom/jyutjyu-cli"
+Issues = "https://github.com/jyutjyucom/jyutjyu-cli/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["jyutjyu_cli*"]
+
+[tool.pytest.ini_options]
+testpaths = ["jyutjyu_cli/tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
